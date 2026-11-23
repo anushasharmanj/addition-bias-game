@@ -1,0 +1,13 @@
+# IntelliJ settings and module files (machine-specific)
+.idea/
+*.iml
+
+# Compiled output
+out/
+*.class
+
+# macOS folder metadata
+.DS_Store
+
+# Results from test runs (keep the folder itself via .gitkeep)
+data/*.csv
