@@ -1,0 +1,4 @@
+PUZZLE 1
+CONDITION subtract-cheaper
+WORDS dog:animal cat:animal horse:animal owl:animal apple:food rice:food bread:food red:color blue:color green:color
+END
