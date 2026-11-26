@@ -2,3 +2,23 @@ PUZZLE 1
 CONDITION subtract-cheaper
 WORDS dog:animal cat:animal horse:animal owl:animal apple:food rice:food bread:food red:color blue:color green:color
 END
+
+PUZZLE 2
+CONDITION add-cheaper
+WORDS lion:animal tiger:animal bear:animal pasta:food soup:food salad:food purple:color yellow:color
+END
+
+PUZZLE 3
+CONDITION tie
+WORDS pizza:food taco:food sushi:food waffle:food pink:color brown:color gray:color
+END
+
+PUZZLE 4
+CONDITION subtract-cheaper
+WORDS shark:animal whale:animal dolphin:animal seal:animal crab:animal mango:food grape:food cherry:food black:color white:color silver:color
+END
+
+PUZZLE 5
+CONDITION add-cheaper
+WORDS mouse:animal goat:animal sheep:animal duck:animal carrot:food potato:food onion:food corn:food gold:color teal:color
+END
