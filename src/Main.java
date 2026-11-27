@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
@@ -15,6 +16,9 @@ public class Main {
             System.out.println("Error loading puzzles. Check puzzles/puzzles.txt & try again");
             return;
         }
-
+        Scanner scanner = new Scanner(System.in);
+        Game game = new Game(scanner, wb);
+        game.run(storedPuzzles);
+        scanner.close();
     }
 }
