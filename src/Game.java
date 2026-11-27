@@ -45,7 +45,7 @@ public class Game {
             return false;
         }
 
-        // Only allow words from categories this puzzle already has
+        //Only allow words from categories this puzzle has
         Category puzzleCategory = puzzle.findCategory(category);
         if (puzzleCategory == null) {
             System.out.println("This puzzle has no " + category + " category. Try again.");
@@ -59,6 +59,14 @@ public class Game {
 
         puzzleCategory.addWord(word);
         return true;
+    }
+
+    private boolean handleRemove(Puzzle puzzle, String word) {
+        if (puzzle.removeWord(word) != null) {
+            return true;
+        }
+        System.out.println("\"" + word + "\" is not in puzzle. Try again.");
+        return false;
     }
 
     // Returns true if puzzle is solved, false if player quit/left
@@ -86,9 +94,10 @@ public class Game {
                     if (handleAdd(puzzle, parts[1])) {
                         System.out.println(puzzle);
                     }
-                } else {
-                    // TODO: remove method
-                    System.out.println("Remove option in progress");
+                } else if (command.equals("remove")) {
+                    if (handleRemove(puzzle, parts[1])) {
+                        System.out.println(puzzle);
+                    }
                 }
             } else {
                 System.out.println("Invalid command. Commands: " + COMMANDS);

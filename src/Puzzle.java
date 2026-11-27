@@ -30,7 +30,18 @@ public class Puzzle {
         return null;
     }
 
-    //adds word to existing Category, or creates new Category and adds to categories list
+    //removes word if it is in puzzle. returns associated category (for csv data logging purposes)
+    public String removeWord(String word) {
+        for (Category c : categories) {
+            if (c.containsWord((word))) {
+                c.removeWord(word);
+                return c.getName();
+            }
+        }
+        return null;
+    }
+
+    //adds word to existing Category, or creates new Category (initial puzzle loading purposes)
     public void addWord(String word, String categoryName) {
         Category c = findCategory(categoryName);
         if (c != null) {
@@ -50,6 +61,7 @@ public class Puzzle {
         }
         return false;
     }
+
 
     //Returns true if category sizes are equal and not empty.
     public boolean isBalanced() {
