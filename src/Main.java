@@ -5,7 +5,7 @@ public class Main {
     public static void main(String[] args) {
         WordBank wb = new WordBank("puzzles/wordbank.txt");
 
-        if (!wb.isLoaded()){
+        if (!wb.isLoaded()) {
             System.out.println("WARNING - WordBank loading unsuccessful. Check puzzles/wordbank.txt & try again");
             return;
         }
@@ -16,8 +16,10 @@ public class Main {
             System.out.println("Error loading puzzles. Check puzzles/puzzles.txt & try again");
             return;
         }
+
+        ResultLogger logger = new ResultLogger("data/results.csv");
         Scanner scanner = new Scanner(System.in);
-        Game game = new Game(scanner, wb);
+        Game game = new Game(scanner, wb, logger);
         game.run(storedPuzzles);
         scanner.close();
     }

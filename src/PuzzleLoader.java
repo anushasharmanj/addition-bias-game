@@ -40,7 +40,7 @@ public class PuzzleLoader {
                     }
                 } else if (current != null && line.startsWith("END")) {
                     filePuzzles.add(current);
-                    System.out.println("--Loaded--\n" + current + "\n-----------------------");
+                    //System.out.println("--Loaded--\n" + current + "\n-----------------------");
                     current = null;
                 } else if (current != null) {
                     System.out.println("WARNING - Puzzle " + id + " loading incomplete");
