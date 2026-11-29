@@ -5,7 +5,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class WordBank {
-    private ArrayList<Category> wordBankCategories = new ArrayList<>();
+    private final ArrayList<Category> wordBankCategories = new ArrayList<>();
     private boolean success;
 
     public WordBank(String fileName){

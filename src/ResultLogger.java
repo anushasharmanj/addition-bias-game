@@ -6,7 +6,7 @@ import java.io.FileReader;
 import java.io.FileOutputStream;
 
 public class ResultLogger {
-    private String filePath;
+    private final String filePath;
 
     public ResultLogger(String filePath) {
         this.filePath = filePath;
@@ -22,7 +22,7 @@ public class ResultLogger {
                 }
             }
         } catch (FileNotFoundException e) {
-            try (PrintWriter pw = new PrintWriter(new FileOutputStream(filePath));) {
+            try (PrintWriter pw = new PrintWriter(new FileOutputStream(filePath))) {
                 System.out.println("Creating new file: " + filePath);
                 pw.println("participantId,participantType,puzzleId,condition,moveType,word");
             } catch (IOException f) {
@@ -147,13 +147,13 @@ public class ResultLogger {
 
         System.out.println();
         System.out.println("--- Results so far (all participants) ---");
-        System.out.println(String.format("%-18s %6s %8s", "", "adds", "removes"));
-        System.out.println(String.format("%-18s %6d %8d", "human", humanAdds, humanRemoves));
-        System.out.println(String.format("%-18s %6d %8d", "llm", llmAdds, llmRemoves));
+        System.out.printf("%-18s %6s %8s%n", "", "adds", "removes");
+        System.out.printf("%-18s %6d %8d%n", "human", humanAdds, humanRemoves);
+        System.out.printf("%-18s %6d %8d%n", "llm", llmAdds, llmRemoves);
         System.out.println();
-        System.out.println(String.format("%-18s %6d %8d", "subtract-cheaper", subtractCheaperAdds, subtractCheaperRemoves));
-        System.out.println(String.format("%-18s %6d %8d", "add-cheaper", addCheaperAdds, addCheaperRemoves));
-        System.out.println(String.format("%-18s %6d %8d", "tie", tieAdds, tieRemoves));
+        System.out.printf("%-18s %6d %8d%n", "subtract-cheaper", subtractCheaperAdds, subtractCheaperRemoves);
+        System.out.printf("%-18s %6d %8d%n", "add-cheaper", addCheaperAdds, addCheaperRemoves);
+        System.out.printf("%-18s %6d %8d%n", "tie", tieAdds, tieRemoves);
     }
 }
 

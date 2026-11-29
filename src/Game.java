@@ -5,9 +5,9 @@ public class Game {
     private static final String RULE = "Make every category have the same number of words.";
     private static final String COMMANDS = "a/add <word>, r/remove <word>, q/quit";
 
-    private Scanner scanner;
-    private WordBank wordBank;
-    private ResultLogger logger;
+    private final Scanner scanner;
+    private final WordBank wordBank;
+    private final ResultLogger logger;
     private int participantId;
     private String participantType;
 

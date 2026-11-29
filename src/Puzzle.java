@@ -1,9 +1,9 @@
 import java.util.ArrayList;
 
 public class Puzzle {
-    private int id;
+    private final int id;
     private String condition;
-    private ArrayList<Category> categories = new ArrayList<>();
+    private final ArrayList<Category> categories = new ArrayList<>();
 
     public Puzzle(int id) {
         this.id = id;
