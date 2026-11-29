@@ -53,25 +53,17 @@ public class Puzzle {
         }
     }
 
-    //Returns true if category is added and returns false for duplicates. Used primarily for testing.
-    public boolean addCategory(Category category) {
-        if (findCategory(category.getName()) == null) {
-            categories.add(category);
-            return true;
-        }
-        return false;
-    }
-
-
     //Returns true if category sizes are equal and not empty.
     public boolean isBalanced() {
         if (categories.isEmpty()) {
             return false;
         }
+
         Category first = categories.get(0);
         if (first.getSize() == 0) {
             return false;
         }
+
         for (Category c : categories) {
             if (first.getSize() != c.getSize()) {
                 return false;

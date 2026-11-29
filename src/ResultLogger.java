@@ -12,6 +12,8 @@ public class ResultLogger {
         this.filePath = filePath;
     }
 
+    //A missing file is the normal first-run case, not an error
+    //Create it with the header so logMove can always append.
     public int getNextParticipantId() {
         String[] lastLine = null;
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {

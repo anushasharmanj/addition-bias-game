@@ -40,6 +40,7 @@ public class WordBank {
             success = false;
         }
     }
+
     public String getCategory(String word) {
         for (int i = 0; i < wordBankCategories.size(); i++){
             if (wordBankCategories.get(i).containsWord(word.toLowerCase())){

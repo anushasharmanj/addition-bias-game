@@ -5,6 +5,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class PuzzleLoader {
+
+    //skips bad lines and incomplete puzzles with a message instead of
+    //crashing, so one bad entry doesn't stop the whole game from working
     public static ArrayList<Puzzle> loadPuzzles(String filePath) {
         String[] words;
         Puzzle current = null;

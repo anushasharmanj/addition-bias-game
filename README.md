@@ -212,7 +212,7 @@ Large language models are trained on enormous amounts of human-written text, so 
 
 ## Demo
 
-Video walkthrough: *(link)*
+Video walkthrough: [Watch on YouTube](https://youtu.be/KLZweGtGhcQ)
 
 ## Author
 
