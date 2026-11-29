@@ -149,6 +149,8 @@ On the add-cheaper puzzles almost everyone added, so no group simply "always rem
 
 **This is not a real finding.** With 8 participants it only shows that the pipeline works and that the question is worth testing properly. See the limitations below.
 
+The full move-by-move data is in `data/sample_results.csv`
+
 | Participant ID | Model |
 |---|---|
 | 5 | ChatGPT |

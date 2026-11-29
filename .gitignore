@@ -11,3 +11,4 @@ out/
 
 # Results from test runs (keep the folder itself via .gitkeep)
 data/*.csv
+!data/sample_results.csv
