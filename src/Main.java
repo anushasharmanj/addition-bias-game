@@ -21,6 +21,7 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         Game game = new Game(scanner, wb, logger);
         game.run(storedPuzzles);
+        logger.printSummary();
         scanner.close();
     }
 }

@@ -60,6 +60,101 @@ public class ResultLogger {
             System.out.println("ERROR - " + filePath + " does not exist.");
         }
     }
+
+    // Reads every logged move and prints add vs. remove totals,
+    // first by participant type (human vs. llm), then by puzzle condition.
+    // Plain counters instead of a map: there are only a few fixed groups,
+    // and this keeps the counting easy to follow.
+    public void printSummary() {
+        int humanAdds = 0;
+        int humanRemoves = 0;
+        int llmAdds = 0;
+        int llmRemoves = 0;
+
+        int subtractCheaperAdds = 0;
+        int subtractCheaperRemoves = 0;
+        int addCheaperAdds = 0;
+        int addCheaperRemoves = 0;
+        int tieAdds = 0;
+        int tieRemoves = 0;
+
+        int movesCounted = 0;
+
+        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (!line.isEmpty() && !line.startsWith("participantId")) {
+                    String[] data = line.split(",");
+
+                    if (data.length == 6) {
+                        String participantType = data[1];
+                        String condition = data[3];
+                        boolean isAdd = data[4].equals("add");
+                        boolean isRemove = data[4].equals("remove");
+
+                        if (isAdd || isRemove) {
+                            movesCounted++;
+
+                            if (participantType.equals("human")) {
+                                if (isAdd) {
+                                    humanAdds++;
+                                } else {
+                                    humanRemoves++;
+                                }
+                            } else if (participantType.equals("llm")) {
+                                if (isAdd) {
+                                    llmAdds++;
+                                } else {
+                                    llmRemoves++;
+                                }
+                            }
+
+                            if (condition.equals("subtract-cheaper")) {
+                                if (isAdd) {
+                                    subtractCheaperAdds++;
+                                } else {
+                                    subtractCheaperRemoves++;
+                                }
+                            } else if (condition.equals("add-cheaper")) {
+                                if (isAdd) {
+                                    addCheaperAdds++;
+                                } else {
+                                    addCheaperRemoves++;
+                                }
+                            } else if (condition.equals("tie")) {
+                                if (isAdd) {
+                                    tieAdds++;
+                                } else {
+                                    tieRemoves++;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("No results yet.");
+            return;
+        } catch (IOException e) {
+            System.out.println("ERROR - unable to read " + filePath);
+            return;
+        }
+
+        if (movesCounted == 0) {
+            System.out.println("No results yet.");
+            return;
+        }
+
+        System.out.println();
+        System.out.println("--- Results so far (all participants) ---");
+        System.out.println(String.format("%-18s %6s %8s", "", "adds", "removes"));
+        System.out.println(String.format("%-18s %6d %8d", "human", humanAdds, humanRemoves));
+        System.out.println(String.format("%-18s %6d %8d", "llm", llmAdds, llmRemoves));
+        System.out.println();
+        System.out.println(String.format("%-18s %6d %8d", "subtract-cheaper", subtractCheaperAdds, subtractCheaperRemoves));
+        System.out.println(String.format("%-18s %6d %8d", "add-cheaper", addCheaperAdds, addCheaperRemoves));
+        System.out.println(String.format("%-18s %6d %8d", "tie", tieAdds, tieRemoves));
+    }
 }
 
 
